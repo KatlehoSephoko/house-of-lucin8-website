@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="robots" content="index, follow" />
+  <title>House of Lucin8 — Cinematic Brand Storytelling</title>
+  <meta name="description" content="House of Lucin8 is a creative agency and media company producing high-quality cinematic brand films and brand-driven campaigns. Concept → Production → Post → Delivery." />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:title" content="House of Lucin8 — Cinematic Brand Storytelling" />
+  <meta property="og:description" content="Cinematic brand films and campaigns. Full-service production: concept, production, post-production, final delivery." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://placehold.co/1200x630/1a1a1a/d4af37?text=House+of+Lucin8" />
+  <meta property="og:url" content="https://yourusername.github.io/your-repo-name" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Tailwind CDN (fast for prototyping) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    :root{
+      --gold:#d4af37;
+      --gold-dark:#b89b2e;
+      --bg:#0a0a0a;
+      --muted:#9ca3af;
+      --max-width:1200px;
+    }
+
+    html,body{
+      height:100%;
+    }
+
+    body{
+      font-family:'Inter',system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+      background:var(--bg);
+      color:#f3f4f6;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    /* gold utilities */
+    .text-gold{ color:var(--gold); }
+    .bg-gold{ background:var(--gold); }
+    .border-gold{ border-color:var(--gold); }
+    .hover\:bg-gold-dark:hover{ background:var(--gold-dark); }
+
+    /* focus */
+    :focus{ outline: none; }
+    input:focus,textarea:focus,button:focus,a:focus{
+      box-shadow: 0 0 0 4px rgba(212,175,55,0.12);
+      border-radius:0.5rem;
+    }
+
+    /* cinematic glow */
+    .gold-glow{ text-shadow:0 0 18px rgba(212,175,55,0.25); }
+
+    /* subtle grain overlay */
+    .grain {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><rect width="100%" height="100%" fill="%23000000" fill-opacity="0.0"/><filter id="n"><feTurbulence baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(%23n)" opacity="0.03"/></svg>');
+      mix-blend-mode:overlay;
+      opacity:0.6;
+    }
+
+    /* fade-in animation */
+    .fade-in{ opacity:0; transform:translateY(20px); transition:opacity 600ms ease-out, transform 600ms ease-out; }
+    .fade-in.is-visible{ opacity:1; transform:none; }
+
+    /* hero specifics */
+    .hero-bg{
+      background: radial-gradient(1200px 600px at 50% 20%, rgba(40,40,40,0.35), transparent 25%), linear-gradient(180deg,#0b0b0b 0%, #070707 100%);
+      position:relative;
+    }
+
+    /* mobile nav panel */
+    .mobile-panel{
+      position:fixed;
+      inset:0;
+      z-index:60;
+      background:rgba(3,3,3,0.85);
+      backdrop-filter: blur(6px);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      transform: translateY(8%);
+      opacity:0;
+      pointer-events:none;
+      transition: opacity 300ms ease, transform 300ms ease;
+    }
+    .mobile-panel.open{
+      opacity:1;
+      pointer-events:auto;
+      transform:none;
+    }
+
+    /* message modal */
+    #messageBox{
+      transition: opacity 240ms ease, transform 240ms ease;
+      opacity:0;
+      pointer-events:none;
+      transform: translateY(8px) scale(0.995);
+    }
+    #messageBox.show{
+      opacity:1;
+      pointer-events:auto;
+      transform: translateY(0) scale(1);
+    }
+
+    /* improve image scaling and object-fit */
+    .project-img{ width:100%; height:260px; object-fit:cover; display:block; }
+
+    @media (min-width:768px){
+      .project-img{ height:320px; }
+    }
+    @media (min-width:1024px){
+      .project-img{ height:360px; }
+    }
+
+    /* large hero type scales */
+    .hero-title-small{ font-size:2.75rem; line-height:1; } /* default mobile */
+    @media(min-width:768px){ .hero-title-small{ font-size:4.5rem; } }
+    @media(min-width:1024px){ .hero-title-small{ font-size:6rem; } }
+
+    .hero-title-gold{ font-size:2.75rem; line-height:1; }
+    @media(min-width:768px){ .hero-title-gold{ font-size:4.5rem; } }
+    @media(min-width:1024px){ .hero-title-gold{ font-size:6rem; } }
+
+    /* accessibility helper: visually-hidden */
+    .sr-only{ position:absolute!important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 w-full bg-black/70 backdrop-blur-md border-b border-gray-800">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" aria-label="Primary">
+      <div class="flex items-center justify-between h-20">
+        <a href="#home" class="text-2xl font-bold text-gold tracking-wider uppercase gold-glow">
+          House of Lucin8
+        </a>
+
+        <!-- Desktop nav -->
+        <div class="hidden md:flex items-center space-x-8">
+          <a href="about.html" class="text-gray-300 hover:text-gold transition-colors duration-300">About</a>
+          <a href="services.html" class="text-gray-300 hover:text-gold transition-colors duration-300">Services</a>
+          <a href="work.html" class="text-gray-300 hover:text-gold transition-colors duration-300">Work</a>
+          <a href="contact.html" class="inline-block bg-gold text-black font-semibold py-2 px-5 rounded-lg hover:bg-gold-dark transition-colors duration-300">
+            Contact
+          </a>
+        </div>
+
+        <!-- Mobile actions -->
+        <div class="md:hidden flex items-center gap-3">
+          <a href="#contact" class="hidden sm:inline-block bg-gold text-black font-semibold py-2 px-4 rounded-lg hover:bg-gold-dark transition-colors duration-300">
+            Contact
+          </a>
+
+          <button id="mobileToggle" aria-controls="mobileMenu" aria-expanded="false" aria-label="Open navigation"
+                  class="inline-flex items-center justify-center p-2 rounded-md bg-gray-900/60 hover:bg-gray-800/80 border border-gray-800">
+            <svg id="mobileOpenIcon" class="w-6 h-6 text-gray-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8h16M4 16h16" />
+            </svg>
+            <svg id="mobileCloseIcon" class="w-6 h-6 text-gray-200 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile menu panel -->
+  <div id="mobileMenu" class="mobile-panel" aria-hidden="true">
+    <div class="text-center">
+      <a href="#about" class="block text-2xl text-gray-200 py-3 hover:text-gold">About</a>
+      <a href="#services" class="block text-2xl text-gray-200 py-3 hover:text-gold">Services</a>
+      <a href="#work" class="block text-2xl text-gray-200 py-3 hover:text-gold">Work</a>
+      <a href="#contact" class="inline-block mt-6 bg-gold text-black font-semibold py-3 px-8 rounded-lg hover:bg-gold-dark transition-colors duration-300">
+        Contact
+      </a>
+    </div>
+  </div>
+
+  <main>
+    <!-- Hero -->
+    <section id="home" class="min-h-[80vh] flex items-center justify-center text-center relative overflow-hidden px-4 hero-bg">
+      <div class="grain" aria-hidden="true"></div>
+
+      <div class="z-10 max-w-4xl mx-auto">
+        <h1 class="font-extrabold uppercase tracking-tight text-white hero-title-small leading-none drop-shadow-lg">
+          <span class="block">Cinematic</span>
+        </h1>
+
+        <h2 class="font-extrabold uppercase tracking-tight text-gold gold-glow hero-title-gold -mt-2 md:-mt-4 leading-none">
+          <span class="block">Brand Storytelling</span>
+        </h2>
+
+        <p class="mt-6 text-lg md:text-xl text-gray-300 max-w-2xl mx-auto fade-in">
+          We are a creative powerhouse. We produce high-quality, cinematic content that elevates how brands communicate.
+        </p>
+
+        <div class="mt-10">
+          <a href="#work" class="inline-block bg-gold text-black font-bold py-3 px-8 md:px-10 rounded-lg uppercase tracking-wider hover:bg-gold-dark transition-colors duration-300 fade-in">
+            View Our Work
+          </a>
+		  <a href="about.html" class="inline-block text-gray-300 hover:text-gold transition-colors duration-300 fade-in">
+            Learn more about us →
+          </a>
+        </div>
+      </div>
+
+      <!-- subtle decorative accent on hero, top-right -->
+      <svg class="absolute right-8 top-8 w-28 h-28 opacity-5" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+        <circle cx="50" cy="50" r="40" stroke="url(#g)" stroke-width="6"/>
+        <defs><linearGradient id="g"><stop offset="0" stop-color="#d4af37"/><stop offset="1" stop-color="#b89b2e"/></linearGradient></defs>
+      </svg>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="py-20 sm:py-28 px-4">
+      <div class="max-w-4xl mx-auto text-center">
+        <h2 class="text-3xl md:text-4xl font-bold tracking-tight fade-in">
+          We Are <span class="text-gold gold-glow">House of Lucin8</span>
+        </h2>
+        <p class="mt-6 text-lg text-gray-300 leading-relaxed fade-in">
+          House of Lucin8 is a creative agency and media company specializing in visual storytelling for brands. We aren't a marketing agency; our strength lies in the full-scale production of brand films and brand-driven campaigns.
+        </p>
+        <p class="mt-4 text-lg text-gray-300 leading-relaxed fade-in">
+          We cater to clients who want bold, luxurious, and strong visual storytelling that moves consumers.
+        </p>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="py-20 sm:py-28 bg-gray-950 px-4">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-center mb-12 fade-in">Our Production Process</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-12">
+          <div class="text-center fade-in" style="transition-delay:100ms;">
+            <div class="text-3xl md:text-4xl font-extrabold text-gold gold-glow">01.</div>
+            <h3 class="text-xl font-semibold mt-4">Concept</h3>
+            <p class="mt-2 text-gray-400">Crafting the creative concept for a brand film that aligns with your vision.</p>
+          </div>
+
+          <div class="text-center fade-in" style="transition-delay:200ms;">
+            <div class="text-3xl md:text-4xl font-extrabold text-gold gold-glow">02.</div>
+            <h3 class="text-xl font-semibold mt-4">Production</h3>
+            <p class="mt-2 text-gray-400">Handling the full, high-quality production process from start to finish.</p>
+          </div>
+
+          <div class="text-center fade-in" style="transition-delay:300ms;">
+            <div class="text-3xl md:text-4xl font-extrabold text-gold gold-glow">03.</div>
+            <h3 class="text-xl font-semibold mt-4">Post-Production</h3>
+            <p class="mt-2 text-gray-400">Editing, color grading, and sound design to create a cinematic feel.</p>
+          </div>
+
+          <div class="text-center fade-in" style="transition-delay:400ms;">
+            <div class="text-3xl md:text-4xl font-extrabold text-gold gold-glow">04.</div>
+            <h3 class="text-xl font-semibold mt-4">Final Delivery</h3>
+            <p class="mt-2 text-gray-400">Delivering a polished final product that moves your audience.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Work / Portfolio -->
+    <section id="work" class="py-20 sm:py-28 px-4">
+      <div class="max-w-7xl mx-auto">
+        <!-- Selected Work Grid -->
+      <h1 class="text-3xl md:text-4xl font-bold tracking-tight text-center mb-12 fade-in">
+        Selected Work
+      </h1>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+        <!-- Project 1 -->
+        <article class="bg-gray-900 rounded-lg overflow-hidden group fade-in">
+          <a href="#" class="block" aria-label="Project Aethel — Brand Film">
+            <img class="project-img group-hover:scale-105 transition-transform duration-500 ease-in-out"
+                 src="https://picsum.photos/seed/project-aethel/1200/800"
+                 alt="Project Aethel — Brand Film" loading="lazy">
+            <div class="p-6">
+              <h2 class="text-2xl font-semibold text-gold">Project Aethel</h2>
+              <p class="mt-2 text-gray-400">Brand Film</p>
+            </div>
+          </a>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="bg-gray-900 rounded-lg overflow-hidden group fade-in" style="transition-delay:100ms;">
+          <a href="#" class="block" aria-label="Project Noctis — Brand Campaign">
+            <img class="project-img group-hover:scale-105 transition-transform duration-500 ease-in-out"
+                 src="https://picsum.photos/seed/project-noctis/1200/800"
+                 alt="Project Noctis — Brand Campaign" loading="lazy">
+            <div class="p-6">
+              <h2 class="text-2xl font-semibold text-gold">Project Noctis</h2>
+              <p class="mt-2 text-gray-400">Brand-Driven Campaign</p>
+            </div>
+          </a>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="bg-gray-900 rounded-lg overflow-hidden group fade-in" style="transition-delay:200ms;">
+          <a href="#" class="block" aria-label="Project Orion — Brand Film">
+            <img class="project-img group-hover:scale-105 transition-transform duration-500 ease-in-out"
+                 src="https://picsum.photos/seed/project-orion/1200/800"
+                 alt="Project Orion — Brand Film" loading="lazy">
+            <div class="p-6">
+              <h2 class="text-2xl font-semibold text-gold">Project Orion</h2>
+              <p class="mt-2 text-gray-400">Brand Film</p>
+            </div>
+          </a>
+        </article>
+
+        <!-- Project 4 -->
+        <article class="bg-gray-900 rounded-lg overflow-hidden group fade-in" style="transition-delay:300ms;">
+          <a href="#" class="block" aria-label="Project Sol — Brand Campaign">
+            <img class="project-img group-hover:scale-105 transition-transform duration-500 ease-in-out"
+                 src="https://picsum.photos/seed/project-sol/1200/800"
+                 alt="Project Sol — Brand Campaign" loading="lazy">
+            <div class="p-6">
+              <h2 class="text-2xl font-semibold text-gold">Project Sol</h2>
+              <p class="mt-2 text-gray-400">Brand-Driven Campaign</p>
+            </div>
+          </a>
+        </article>
+      </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-20 sm:py-28 bg-gray-950 px-4">
+      <div class="max-w-3xl mx-auto text-center">
+        <h2 class="text-3xl md:text-4xl font-bold tracking-tight fade-in">Elevate Your Brand</h2>
+        <p class="mt-4 text-lg text-gray-300 leading-relaxed fade-in">
+          Ready to position your message more powerfully? We work with companies, brands, and small businesses. Let's create something cinematic.
+        </p>
+
+        <form id="contactForm" class="mt-10 text-left fade-in" style="transition-delay:100ms;">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label for="name" class="block text-sm font-medium text-gray-400">Name</label>
+              <input type="text" name="name" id="name" required aria-required="true"
+                     class="mt-1 block w-full bg-gray-800 border border-gray-700 text-white rounded-lg shadow-sm focus:border-gold focus:ring focus:ring-gold focus:ring-opacity-50 py-3 px-4" />
+            </div>
+
+            <div>
+              <label for="email" class="block text-sm font-medium text-gray-400">Email</label>
+              <input type="email" name="email" id="email" required aria-required="true"
+                     class="mt-1 block w-full bg-gray-800 border border-gray-700 text-white rounded-lg shadow-sm focus:border-gold focus:ring focus:ring-gold focus:ring-opacity-50 py-3 px-4" />
+            </div>
+          </div>
+
+          <div class="mt-6">
+            <label for="message" class="block text-sm font-medium text-gray-400">Message</label>
+            <textarea id="message" name="message" rows="5" required aria-required="true"
+                      class="mt-1 block w-full bg-gray-800 border border-gray-700 text-white rounded-lg shadow-sm focus:border-gold focus:ring focus:ring-gold focus:ring-opacity-50 py-3 px-4"></textarea>
+          </div>
+
+          <div class="text-center mt-8">
+            <button type="submit" class="bg-gold text-black font-bold py-3 px-8 rounded-lg uppercase tracking-wider hover:bg-gold-dark transition-colors duration-300">
+              Send Message
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="py-12 bg-black border-t border-gray-900 px-4">
+    <div class="max-w-7xl mx-auto text-center text-gray-500">
+      <p>&copy; <span id="year"></span> House of Lucin8. All Rights Reserved.</p>
+      <p class="mt-2 text-sm">A Creative Agency & Media Company</p>
+    </div>
+  </footer>
+
+  <!-- Message Box (modal) -->
+  <div id="messageBox" class="fixed inset-0 z-50 flex items-center justify-center p-4" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="absolute inset-0 bg-black/70" id="messageOverlay" tabindex="-1"></div>
+    <div class="relative bg-gray-900 rounded-lg shadow-xl p-8 max-w-sm w-full text-center border border-gray-700">
+      <h3 class="text-2xl font-semibold text-gold mb-4">Thank You!</h3>
+      <p id="messageText" class="text-gray-200 mb-6">Your message has been sent successfully.</p>
+      <button id="closeButton" class="bg-gold text-black font-bold py-2 px-6 rounded-lg hover:bg-gold-dark transition-colors duration-300">
+        Close
+      </button>
+    </div>
+  </div>
+
+  <!-- Minimal JS -->
+  <script>
+    (function(){
+      "use strict";
+
+      // Set copyright year
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      // Mobile menu toggle
+      const mobileToggle = document.getElementById('mobileToggle');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const mobileOpenIcon = document.getElementById('mobileOpenIcon');
+      const mobileCloseIcon = document.getElementById('mobileCloseIcon');
+
+      function setMobile(open){
+        mobileMenu.classList.toggle('open', open);
+        mobileToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        mobileMenu.setAttribute('aria-hidden', open ? 'false' : 'true');
+        mobileOpenIcon.classList.toggle('hidden', open);
+        mobileCloseIcon.classList.toggle('hidden', !open);
+        document.body.style.overflow = open ? 'hidden' : '';
+      }
+
+      mobileToggle.addEventListener('click', () => {
+        setMobile(!mobileMenu.classList.contains('open'));
+      });
+
+      // Close mobile menu when clicking a link inside panel
+      mobileMenu.addEventListener('click', (e) => {
+        if(e.target.tagName === 'A') setMobile(false);
+        if(e.target === mobileMenu) setMobile(false);
+      });
+
+      // Close mobile with Escape
+      document.addEventListener('keydown', (e) => {
+        if(e.key === 'Escape'){
+          setMobile(false);
+          hideMessage();
+        }
+      });
+
+      // IntersectionObserver for fade-ins
+      const fadeEls = document.querySelectorAll('.fade-in');
+      const io = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if(entry.isIntersecting){
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      fadeEls.forEach(el => io.observe(el));
+
+      // Contact form behavior (demo)
+      const contactForm = document.getElementById('contactForm');
+      const messageBox = document.getElementById('messageBox');
+      const messageText = document.getElementById('messageText');
+      const closeButton = document.getElementById('closeButton');
+      const messageOverlay = document.getElementById('messageOverlay');
+
+      function showMessage(msg){
+        messageText.textContent = msg || 'Thank you! Your message has been sent.';
+        messageBox.classList.add('show');
+        messageBox.setAttribute('aria-hidden','false');
+        // focus on close button for accessibility
+        setTimeout(()=> closeButton.focus(), 120);
+      }
+
+      function hideMessage(){
+        messageBox.classList.remove('show');
+        messageBox.setAttribute('aria-hidden','true');
+      }
+
+      contactForm.addEventListener('submit', function(e){
+        e.preventDefault();
+        // Basic client-side validation (HTML validation takes care of required fields)
+        const name = this.name.value.trim();
+        const email = this.email.value.trim();
+        const message = this.message.value.trim();
+        if(!name || !email || !message){
+          showMessage('Please complete all required fields.');
+          return;
+        }
+
+        // Simulate sending — in production you'd send to an API / serverless endpoint
+        // Show success modal
+        showMessage('Thank you! Your message has been sent.');
+        this.reset();
+      });
+
+      closeButton.addEventListener('click', hideMessage);
+      messageOverlay.addEventListener('click', hideMessage);
+
+      // Accessibility: trap focus in modal while open (simple)
+      document.addEventListener('focus', function(e){
+        if(messageBox.classList.contains('show') && !messageBox.contains(e.target)){
+          e.stopPropagation();
+          closeButton.focus();
+        }
+      }, true);
+
+      // Helpful small improvement: set aria-current on nav based on scroll
+      const sections = document.querySelectorAll('main section[id]');
+      const navLinks = Array.from(document.querySelectorAll('nav a[href^="#"]'));
+      const setActive = () => {
+        const scrollPos = window.scrollY + window.innerHeight/3;
+        sections.forEach(sec => {
+          const top = sec.offsetTop;
+          const bottom = top + sec.offsetHeight;
+          const id = sec.id;
+          const link = document.querySelector('nav a[href="#' + id + '"]');
+          if(link){
+            if(scrollPos >= top && scrollPos < bottom){
+              link.setAttribute('aria-current','true');
+            } else {
+              link.removeAttribute('aria-current');
+            }
+          }
+        });
+      };
+      window.addEventListener('scroll', setActive, { passive:true });
+      setActive();
+
+      // small enhancement: ensure external target images gracefully degrade (already using onerror in markup)
+    })();
+  </script>
+</body>
+</html>
